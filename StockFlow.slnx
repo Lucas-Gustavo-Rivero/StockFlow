@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Api/" />
+  <Folder Name="/Core/" />
+  <Folder Name="/Core/Aplicacion/" />
+  <Folder Name="/Core/Dominio/" />
+  <Folder Name="/Infraestructura/" />
+  <Folder Name="/Txt/" />
+</Solution>
