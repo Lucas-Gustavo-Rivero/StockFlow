@@ -1,8 +1,20 @@
 <Solution>
   <Folder Name="/Api/" />
   <Folder Name="/Core/" />
-  <Folder Name="/Core/Aplicacion/" />
-  <Folder Name="/Core/Dominio/" />
-  <Folder Name="/Infraestructura/" />
-  <Folder Name="/Txt/" />
+  <Folder Name="/Core/Aplicacion/">
+    <Project Path="StockFlow.Aplicacion/StockFlow.Aplicacion.csproj" Id="ea088fee-27b5-4773-8680-2dc2d79702e5" />
+  </Folder>
+  <Folder Name="/Core/Dominio/">
+    <Project Path="StockFlow.Dominio/StockFlow.Dominio.csproj" Id="b11d42c0-f021-4af3-a84b-9120456527da" />
+  </Folder>
+  <Folder Name="/Infraestructura/">
+    <Project Path="StockFlow.Infraestructura/StockFlow.Infraestructura.csproj" Id="fba83857-d32a-486f-a9a6-e28d92e54289" />
+  </Folder>
+  <Folder Name="/Test/">
+    <Project Path="StockFlow.test.dominio/StockFlow.test.dominio.csproj" Id="b66d3b8c-0af0-40c5-9b2b-8713c30aa5ac" />
+  </Folder>
+  <Folder Name="/Txt/">
+    <File Path="../../../Downloads/StockFlow_Android.txt" />
+    <File Path="../../../Downloads/stockflow_resumen_t_cnico_api_para_agente.txt" />
+  </Folder>
 </Solution>
