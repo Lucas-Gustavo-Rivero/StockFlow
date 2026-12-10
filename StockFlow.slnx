@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/Api/" />
+  <Folder Name="/Api/">
+    <Project Path="StockFlow.Api/StockFlow.Api.csproj" Id="87ce5b58-4b8b-487f-afe6-165893f6f18f" />
+  </Folder>
   <Folder Name="/Core/" />
   <Folder Name="/Core/Aplicacion/">
     <Project Path="StockFlow.Aplicacion/StockFlow.Aplicacion.csproj" Id="ea088fee-27b5-4773-8680-2dc2d79702e5" />
