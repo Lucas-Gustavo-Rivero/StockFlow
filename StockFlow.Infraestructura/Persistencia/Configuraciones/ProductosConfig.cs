@@ -24,12 +24,17 @@ namespace StockFlow.Infraestructura.Persistencia.Configuraciones
             builder.Property(prop => prop.Marca)
                 .HasMaxLength(100);
 
-            builder.HasIndex(prop => prop.CodigoBarra.CodigoBarra).IsUnique();
-
-            builder.ComplexProperty(prop => prop.CodigoBarra, acc =>
+            builder.OwnsOne(prop => prop.CodigoBarra, acc =>
             {
-                acc.Property(e => e.CodigoBarra).HasColumnName("Codigo_barra").HasMaxLength(50).IsRequired();
+                acc.Property(e => e.CodigoBarra)
+                    .HasColumnName("Codigo_barra")
+                    .HasMaxLength(50)
+                    .IsRequired();
+
+                acc.HasIndex(e => e.CodigoBarra).IsUnique();
             });
+
+            builder.Navigation(prop => prop.CodigoBarra).IsRequired();
 
             builder.ComplexProperty(prop => prop.Precio, acc =>
             {

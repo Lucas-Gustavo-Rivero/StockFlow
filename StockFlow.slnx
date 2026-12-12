@@ -13,7 +13,9 @@
     <Project Path="StockFlow.Infraestructura/StockFlow.Infraestructura.csproj" Id="fba83857-d32a-486f-a9a6-e28d92e54289" />
   </Folder>
   <Folder Name="/Test/">
+    <Project Path="StockFlow.Test.Aplicacion/StockFlow.Test.Aplicacion.csproj" Id="189c2caf-1e17-44a0-9db5-8e6f7810246c" />
     <Project Path="StockFlow.test.dominio/StockFlow.test.dominio.csproj" Id="b66d3b8c-0af0-40c5-9b2b-8713c30aa5ac" />
+    <Project Path="StockFlow.Test.Infraestructura/StockFlow.Test.Infraestructura.csproj" Id="ec4f4e0d-6945-4fa0-9d30-337221539afa" />
   </Folder>
   <Folder Name="/Txt/">
     <File Path="../../../Downloads/StockFlow_Android.txt" />

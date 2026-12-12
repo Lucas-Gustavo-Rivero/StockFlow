@@ -20,6 +20,9 @@ namespace StockFlow.Infraestructura.Persistencia.Configuraciones
                 .HasMaxLength(100)
                 .IsRequired();
 
+            builder.HasIndex(prop => prop.Nombre)
+                .IsUnique();
+
             builder.Property(prop => prop.Descripcion)
                 .HasMaxLength(250);
         }

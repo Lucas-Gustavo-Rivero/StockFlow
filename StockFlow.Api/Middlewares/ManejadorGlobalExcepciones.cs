@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace StockFlow.Api.Middlewares
 {
@@ -18,6 +19,10 @@ namespace StockFlow.Api.Middlewares
 
             var (status, titulo, detalle) = exception switch
             {
+                DbUpdateConcurrencyException =>
+                    (StatusCodes.Status409Conflict,
+                     "Conflicto de concurrencia",
+                     "El recurso fue modificado por otra operación. Recarga los datos e intenta nuevamente."),
                 _ => (StatusCodes.Status500InternalServerError, "Error interno del servidor", "Ocurrio un error inesperado")
             };
 
