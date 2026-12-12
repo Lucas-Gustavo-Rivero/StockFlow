@@ -71,6 +71,50 @@ namespace StockFlow.Dominio.Entidades
             return Result<Producto>.Success(new Producto(nombre.Trim(), descripcion?.Trim(), marca?.Trim(), codigoDeBarra, precio, inventario, categoriaId));
         }
 
+        public Result Actualizar(string nombre, string? descripcion, string? marca, CodigoDeBarra codigoBarra, Dinero precio, Inventario inventario, Guid categoriaId)
+        {
+
+            var result = ValidarNombre(nombre);
+
+            if (result.IsFailure)
+            {
+                return Result<Producto>.Failure(result.Error!, result.ErrorType);
+            }
+
+            result = ValidarDescripcion(descripcion);
+
+            if (result.IsFailure)
+            {
+                return Result<Producto>.Failure(result.Error!, result.ErrorType);
+            }
+
+            result = ValidarMarca(marca);
+
+            if (result.IsFailure)
+            {
+                return Result<Producto>.Failure(result.Error!, result.ErrorType);
+            }
+
+            if (categoriaId == Guid.Empty)
+            {
+                return Result<Producto>.Failure("La categoriaId es obligatoria.", Enums.ErrorType.Validation);
+            }
+
+            Nombre = nombre.Trim();
+            Descripcion = descripcion?.Trim();
+            Marca = marca?.Trim();
+            CodigoBarra = codigoBarra;
+            Precio = precio;
+            Inventario = inventario;
+            CategoriaId = categoriaId;
+            FechaModificacion = DateTime.UtcNow;
+
+            return Result.Success();
+        }
+        public void CambiarEstado()
+        {
+            Activo = !Activo;
+        }
         private static Result ValidarNombre(string nombre)
         {
             if(string.IsNullOrWhiteSpace(nombre))

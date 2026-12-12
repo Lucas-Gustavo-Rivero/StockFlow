@@ -29,25 +29,76 @@ namespace StockFlow.Dominio.Entidades
 
         public static Result<Categoria> Crear(string nombre, string? descripcion)
         {
-            if(string.IsNullOrWhiteSpace(nombre))
+            var resultado = ValidarNombre(nombre);
+
+            if(resultado.IsFailure)
             {
-                return Result<Categoria>.Failure("El nombre de la categoria es obligatorio.", ErrorType.Validation);
+                return Result<Categoria>.Failure(resultado.Error!, resultado.ErrorType);
             }
 
-            if(nombre.Trim().Length > 100)
-            {
-                return Result<Categoria>.Failure("El nombre de la categoria solo puede tener 100 caracteres.", ErrorType.Validation);
-            }
+            resultado = ValidarDescripcion(descripcion);
 
-            if(descripcion is not null)
+            if(resultado.IsFailure)
             {
-                if(descripcion.Trim().Length > 250)
-                {
-                    return Result<Categoria>.Failure("La descripcion de la categoria solo puede tener 250 caracteres.", ErrorType.Validation);
-                }
+                return Result<Categoria>.Failure(resultado.Error!, resultado.ErrorType);
             }
 
             return Result<Categoria>.Success(new Categoria(nombre.Trim(), descripcion?.Trim()));
+        }
+
+        public Result ActualiarCategoria(string nombre, string? descripcion)
+        {
+            var resultado = ValidarNombre(nombre);
+
+            if (resultado.IsFailure)
+            {
+                return Result.Failure(resultado.Error!, resultado.ErrorType);
+            }
+
+            resultado = ValidarDescripcion(descripcion);
+
+            if (resultado.IsFailure)
+            {
+                return Result.Failure(resultado.Error!, resultado.ErrorType);
+            }
+
+            Nombre = nombre.Trim();
+            Descripcion = descripcion?.Trim();
+
+            return Result.Success();
+        }
+
+        public void CambiarEstadoCategoria()
+        {
+            Activo = !Activo;
+        }
+
+        private static Result ValidarNombre(string nombre)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+            {
+                return Result.Failure("El nombre de la categoria es obligatorio.", ErrorType.Validation);
+            }
+
+            if (nombre.Trim().Length > 100)
+            {
+                return Result.Failure("El nombre de la categoria solo puede tener 100 caracteres.", ErrorType.Validation);
+            }
+
+            return Result.Success();
+        }
+
+        private static Result ValidarDescripcion(string? descripcion)
+        {
+            if (descripcion is not null)
+            {
+                if (descripcion.Trim().Length > 250)
+                {
+                    return Result.Failure("La descripcion de la categoria solo puede tener 250 caracteres.", ErrorType.Validation);
+                }
+            }
+
+            return Result.Success();
         }
     }
 }
